@@ -37,7 +37,7 @@
         <script src="data/hi_cuenca_s_ES091EBRO_2.js"></script>
         <script src="data/Mondego_3.js"></script>
         <script src="data/ZonasNITRAZENScopiar_4.js"></script>
-        <script src="data/Embajadores_5.js"></script>
+        <script src="data/Nodos_5.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
@@ -980,18 +980,18 @@
 
 
         // ================================================================
-        // EMBAJADORES LIFE-NITRAZENS
+        // NODOS LIFE-NITRAZENS
         // Los puntos rurales representan el centro aproximado de la localidad.
         // En Valladolid y Palencia se señalan las sedes de PRAE e ITAGRA.
         // ================================================================
-        map.createPane('pane_Embajadores_5');
-        map.getPane('pane_Embajadores_5').style.zIndex = 450; // pines sobre las zonas, pero detrás de todas sus etiquetas
+        map.createPane('pane_Nodos_5');
+        map.getPane('pane_Nodos_5').style.zIndex = 450; // pines sobre las zonas, pero detrás de todas sus etiquetas
 
-        map.createPane('pane_EmbajadoresTooltip');
-        map.getPane('pane_EmbajadoresTooltip').style.zIndex = 640;
+        map.createPane('pane_NodosTooltip');
+        map.getPane('pane_NodosTooltip').style.zIndex = 640;
 
         map.createPane('pane_ZonasLabels');
-        map.getPane('pane_ZonasLabels').style.zIndex = 675; // nombres de zonas piloto siempre delante de pines y etiquetas de embajadores
+        map.getPane('pane_ZonasLabels').style.zIndex = 675; // nombres de zonas piloto siempre delante de pines y etiquetas de nodos
         map.getPane('pane_ZonasLabels').style.pointerEvents = 'none';
 
         var ambassadorIcon = L.divIcon({
@@ -1012,14 +1012,14 @@
                 .replace(/'/g, '&#039;');
         }
 
-        function pop_Embajadores_5(feature, layer) {
+        function pop_Nodos_5(feature, layer) {
             var p = feature.properties || {};
             var entity = p.entidad
                 ? '<div class="ambassador-popup-entity">' + escapeAmbassadorHtml(p.entidad) + '</div>'
                 : '';
             var popupContent =
                 '<div class="ambassador-popup">' +
-                    '<div class="ambassador-popup-kicker"><i class="fas fa-user" aria-hidden="true"></i> Embajador/a LIFE-NITRAZENS</div>' +
+                    '<div class="ambassador-popup-kicker"><i class="fas fa-user" aria-hidden="true"></i> Nodo LIFE-NITRAZENS</div>' +
                     '<div class="ambassador-popup-title">' + escapeAmbassadorHtml(p.nombre) + '</div>' +
                     entity +
                     '<div class="ambassador-popup-meta">Provincia de ' + escapeAmbassadorHtml(p.provincia) + '</div>' +
@@ -1031,62 +1031,62 @@
                 direction: 'right',
                 offset: [10, -25],
                 className: 'ambassador-tooltip',
-                pane: 'pane_EmbajadoresTooltip',
+                pane: 'pane_NodosTooltip',
                 opacity: 0.96,
                 sticky: false
             });
         }
 
-        var layer_Embajadores_5 = L.geoJson(json_Embajadores_5, {
+        var layer_Nodos_5 = L.geoJson(json_Nodos_5, {
             attribution: '',
             interactive: true,
-            pane: 'pane_Embajadores_5',
+            pane: 'pane_Nodos_5',
             pointToLayer: function(feature, latlng) {
                 return L.marker(latlng, {
-                    pane: 'pane_Embajadores_5',
+                    pane: 'pane_Nodos_5',
                     icon: ambassadorIcon,
                     riseOnHover: false,
                     title: feature.properties.etiqueta || feature.properties.nombre,
-                    alt: 'Embajador/a LIFE-NITRAZENS en ' + (feature.properties.etiqueta || feature.properties.nombre)
+                    alt: 'Nodo LIFE-NITRAZENS en ' + (feature.properties.etiqueta || feature.properties.nombre)
                 });
             },
-            onEachFeature: pop_Embajadores_5
+            onEachFeature: pop_Nodos_5
         });
-        bounds_group.addLayer(layer_Embajadores_5);
-        map.addLayer(layer_Embajadores_5);
+        bounds_group.addLayer(layer_Nodos_5);
+        map.addLayer(layer_Nodos_5);
 
-        function AmbassadorControl(options) {
+        function NodeControl(options) {
             this.options = options || {};
         }
-        AmbassadorControl.prototype = Object.create(L.Control.prototype);
-        AmbassadorControl.prototype.constructor = AmbassadorControl;
-        AmbassadorControl.prototype.options = {position: 'bottomright'};
-        AmbassadorControl.prototype.onAdd = function() {
+        NodeControl.prototype = Object.create(L.Control.prototype);
+        NodeControl.prototype.constructor = NodeControl;
+        NodeControl.prototype.options = {position: 'bottomright'};
+        NodeControl.prototype.onAdd = function() {
             var container = L.DomUtil.create('div', 'leaflet-control ambassador-control');
             container.innerHTML =
                 '<label class="ambassador-control-label">' +
                     '<input class="ambassador-control-checkbox" type="checkbox" checked>' +
                     '<span class="ambassador-control-symbol"><i class="fas fa-user" aria-hidden="true"></i></span>' +
-                    '<span>Embajadores</span>' +
+                    '<span>Nodos</span>' +
                 '</label>';
             L.DomEvent.disableClickPropagation(container);
             L.DomEvent.disableScrollPropagation(container);
             var checkbox = container.querySelector('.ambassador-control-checkbox');
             checkbox.addEventListener('change', function() {
                 if (checkbox.checked) {
-                    if (!map.hasLayer(layer_Embajadores_5)) map.addLayer(layer_Embajadores_5);
-                } else if (map.hasLayer(layer_Embajadores_5)) {
-                    map.removeLayer(layer_Embajadores_5);
+                    if (!map.hasLayer(layer_Nodos_5)) map.addLayer(layer_Nodos_5);
+                } else if (map.hasLayer(layer_Nodos_5)) {
+                    map.removeLayer(layer_Nodos_5);
                 }
             });
             map.on('layeradd layerremove', function(event) {
-                if (event.layer === layer_Embajadores_5) {
-                    checkbox.checked = map.hasLayer(layer_Embajadores_5);
+                if (event.layer === layer_Nodos_5) {
+                    checkbox.checked = map.hasLayer(layer_Nodos_5);
                 }
             });
             return container;
         };
-        new AmbassadorControl({position: 'bottomright'}).addTo(map);
+        new NodeControl({position: 'bottomright'}).addTo(map);
 
         map.on('click', function() {
             if (selectedZonaLayer) {
