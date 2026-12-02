@@ -61,7 +61,7 @@
   };
 
   // Original labels of the pilot zones stay unchanged in the GeoJSON.
-  // The number and geographic name are retained; only the visible label changes.
+  // The seven original pilot areas are kept in GeoJSON; only visible labels are translated.
   function translatePilot(name, originalNumber, originalPlace) {
     var place = originalNumber === '1' && /^Burgos$/i.test(originalPlace.trim())
       ? 'Burgos-Palencia' : originalPlace.trim();
@@ -77,11 +77,11 @@
     if (!value || !value.trim()) return value;
     var previous = value;
     // Match pilot labels whether they appear as standalone tooltip text or embedded in a popup.
-    value = value.replace(/\b([1-6])\.\s*Piloto\s+([^\n<>]+?)(?=\s*$|\s*\||\s*\n)/g,
+    value = value.replace(/\b([1-7])\.\s*Piloto\s+([^\n<>]+?)(?=\s*$|\s*\||\s*\n)/g,
       function (_, number, place) { return translatePilot(_, number, place); });
     // Some HTML elements contain only one pilot title (the usual qgis2web case).
     if (value === previous) {
-      value = value.replace(/^(\s*)([1-6])\.\s*Piloto\s+(.+?)(\s*)$/,
+      value = value.replace(/^(\s*)([1-7])\.\s*Piloto\s+(.+?)(\s*)$/,
         function (_, leading, number, place, trailing) {
           return leading + translatePilot(_, number, place) + trailing;
         });
